@@ -1,0 +1,108 @@
+﻿@model IEnumerable<GarmentSalePoint.Models.InvoiceItem>
+
+@{
+    ViewData["Title"] = "Invoice Items";
+
+    // Calculate Total Amount
+    var totalAmount = Model.Sum(item => item.SubTotal);
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-primary fw-bold mb-0">
+            <i class="bi bi-receipt-cutoff"></i> Invoice Items
+        </h2>
+        <a asp-action="Create" class="btn btn-success shadow-sm px-3">
+            <i class="bi bi-plus-circle"></i> Add New Item
+        </a>
+    </div>
+
+    <hr class="border border-primary border-2 opacity-50 mb-4" />
+
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-body p-4">
+            <table class="table table-bordered table-hover align-middle mb-0">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.First().InvoiceId)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().ProductId)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().ProductName)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().Price)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().Quantity)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().SubTotal)</th>
+                        <th style="width:200px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="text-center">
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.InvoiceId</td>
+                            <td>@item.ProductId</td>
+                            <td>@item.ProductName</td>
+                            <td>@item.Price.ToString("C")</td>
+                            <td>@item.Quantity</td>
+                            <td class="fw-bold text-success">@item.SubTotal.ToString("C")</td>
+                            <td>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.Id"
+                                       class="btn btn-warning btn-sm text-white shadow-sm">
+                                        <i class="bi bi-pencil-square"></i> Edit
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.Id"
+                                       class="btn btn-info btn-sm text-white shadow-sm">
+                                        <i class="bi bi-info-circle"></i> Details
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id"
+                                       class="btn btn-danger btn-sm shadow-sm">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+                <!-- ✅ TOTAL ROW -->
+                <tfoot class="table-light fw-bold text-center">
+                    <tr>
+                        <td colspan="5" class="text-end">Total Amount:</td>
+                        <td class="text-success">@totalAmount.ToString("C")</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Styling -->
+<style>
+    .table-hover tbody tr:hover {
+        background-color: #f6f9ff !important;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+    .btn {
+        border-radius: 0.4rem !important;
+        transition: transform 0.15s ease-in-out;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+    .btn-info {
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+    }
+
+        .btn-info:hover {
+            background-color: #138496;
+            border-color: #117a8b;
+        }
+
+    tfoot td {
+        font-size: 1.1rem;
+    }
+</style>

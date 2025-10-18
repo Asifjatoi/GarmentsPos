@@ -1,0 +1,273 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+<!-- Bootstrap & Chart.js CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    body {
+        background-color: #f4f6f9;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        background: linear-gradient(180deg, #198754, #0b4125);
+        min-height: 100vh;
+        transition: all 0.3s ease;
+    }
+
+    .sidebar .nav-link {
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        font-weight: 500;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+        background-color: rgba(255, 255, 255, 0.2);
+        transform: translateX(5px);
+    }
+
+    /* Cards */
+    .card {
+        border-radius: 16px;
+        transition: all 0.3s ease;
+        border: none;
+        min-height: 180px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Icons & Text */
+    .card i {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .card h6 {
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+        color: #6c757d;
+    }
+
+    .card h3 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #198754;
+    }
+
+    /* Header */
+    .gradient-header {
+        background: linear-gradient(135deg, #007bff, #00c6ff);
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 123, 255, 0.3);
+    }
+
+    /* Footer */
+    .footer-text {
+        font-size: 13px;
+        color: #ddd;
+    }
+
+    /* Animation */
+    .fadeInUp {
+        animation: fadeInUp 0.6s ease forwards;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="row flex-nowrap">
+        <!-- Sidebar -->
+        <nav class="col-auto col-md-3 col-lg-2 sidebar text-white d-flex flex-column p-3">
+            <h4 class="fw-bold text-center mb-4"></h4>
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item mb-2">
+                    <a href="#" class="nav-link text-white active">
+                        <i class="bi bi-speedometer2 me-0">  </i>    Dashboard
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a asp-controller="Products" asp-action="getprodact" class="nav-link text-white">
+                        <i class="bi bi-box-seam me-2"></i> Products
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a asp-controller="Invoice" asp-action="getSale" class="nav-link text-white">
+                        <i class="bi bi-receipt me-2"></i> Invoices
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a asp-controller="Returnpro" asp-action="GetReturnprodact" class="nav-link text-white">
+                        <i class="bi bi-arrow-counterclockwise me-2"></i> Returns
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="Account" asp-action="Logout" class="nav-link text-white">
+                        <i class="bi bi-box-arrow-right me-2"></i> Logout
+                    </a>
+                </li>
+            </ul>
+            <div class="mt-auto text-center">
+                <hr class="text-light" />
+                <p class="footer-text">© 2025 GarmentSalePoint</p>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col px-4 py-4 fadeInUp">
+            <!-- Header -->
+            <div class="p-4 mb-4 text-white gradient-header shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="fw-bold mb-0"><i class="bi bi-speedometer2 me-2"></i>Dashboard Overview</h2>
+                    <button class="btn btn-light btn-sm fw-semibold" onclick="location.reload()">
+                        <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+                    </button>
+                </div>
+                <p class="mb-0 mt-2 opacity-75">Monitor your products, sales, and returns at a glance.</p>
+            </div>
+
+            <!-- Summary Cards (Uniform Size) -->
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4 mb-5">
+                <div class="col">
+                    <div class="card text-center p-3">
+                        <i class="bi bi-receipt text-primary"></i>
+                        <h6>Total Invoices</h6>
+                        <h3>@ViewBag.Totalinvoice</h3>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card text-center p-3">
+                        <i class="bi bi-box-seam text-info"></i>
+                        <h6>Total Products</h6>
+                        <h3>@ViewBag.Total</h3>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card text-center p-3">
+                        <i class="bi bi-people text-warning"></i>
+                        <h6>Total Users</h6>
+                        <h3>@ViewBag.Totaluser</h3>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card text-center p-3">
+                        <i class="bi bi-arrow-counterclockwise text-danger"></i>
+                        <h6>Total Returns</h6>
+                        <h3>@ViewBag.Totalsreturn</h3>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card text-center p-3">
+                        <i class="bi bi-graph-up-arrow text-success"></i>
+                        <h6>Top Sale Product</h6>
+                        <h3>@ViewBag.topsale</h3>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card text-center p-3">
+                        <i class="bi bi-cash-stack text-success"></i>
+                        <h6>Total Sales Amount</h6>
+                        <h3>@ViewBag.TotalAmount</h3>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card text-center p-3">
+                        <i class="bi bi-arrow-down-circle text-danger"></i>
+                        <h6>Total Return</h6>
+                        <h3>@ViewBag.Returnammount</h3>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card text-center p-3">
+                        <i class="bi bi-wallet2 text-primary"></i>
+                        <h6>Net Sale</h6>
+                        <h3>@ViewBag.gross</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card shadow border-0 p-4">
+                        <h5 class="fw-bold text-center mb-4">Sales vs Return Products</h5>
+                        <canvas id="salesChart" height="250"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card shadow border-0 p-4">
+                        <h5 class="fw-bold text-center mb-4">Monthly Sales Performance</h5>
+                        <canvas id="monthlyChart" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                const salesCount = @ViewBag.Totalinvoice ?? 0;
+                const returnCount = @ViewBag.Totalsreturn ?? 0;
+
+                new Chart(document.getElementById('salesChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Sales', 'Returns'],
+                        datasets: [{
+                            data: [salesCount, returnCount],
+                            backgroundColor: ['#007bff', '#dc3545'],
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        plugins: {
+                            legend: { position: 'bottom' },
+                            title: { display: true, text: 'Sales vs Returns Ratio' }
+                        }
+                    }
+                });
+
+                new Chart(document.getElementById('monthlyChart'), {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Sales',
+                            data: [10, 25, 35, 45, 60, 80],
+                            borderColor: '#28a745',
+                            fill: true,
+                            backgroundColor: 'rgba(40,167,69,0.1)',
+                            tension: 0.4
+                        }, {
+                            label: 'Returns',
+                            data: [3, 5, 7, 6, 4, 3],
+                            borderColor: '#dc3545',
+                            fill: false,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        plugins: { legend: { position: 'bottom' } },
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+            </script>
+        </main>
+    </div>
+</div>

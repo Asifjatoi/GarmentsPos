@@ -1,0 +1,97 @@
+﻿@model IEnumerable<GarmentSalePoint.Models.Invoice>
+
+@{
+    ViewData["Title"] = "Sales Invoices";
+    var totalAmount = Model.Sum(item => item.TotalAmount);
+}
+
+<!-- Bootstrap 4 compatible layout -->
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="font-weight-bold text-primary mb-0">
+            <i class="bi bi-receipt-cutoff mr-2"></i> Sales Invoices
+        </h2>
+        <a asp-action="Create" class="btn btn-success shadow-sm px-3">
+            <i class="bi bi-plus-circle mr-1"></i> Create New
+        </a>
+    </div>
+
+    <div class="card shadow-lg border-0 rounded">
+        <div class="card-body p-0">
+            <table class="table table-hover table-striped table-bordered mb-0 text-center">
+                <thead class="thead-dark">
+                    <tr>
+                        <th style="padding-left: 25px;">@Html.DisplayNameFor(model => model.Id)</th>
+                        <th>@Html.DisplayNameFor(model => model.Date)</th>
+                        <th>@Html.DisplayNameFor(model => model.TotalAmount)</th>
+                        <th style="width:200px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td style="padding-left: 25px;">@Html.DisplayFor(modelItem => item.Id)</td>
+                            <td>@item.Date.ToString("dd MMM yyyy")</td>
+                            <td><span class="font-weight-bold text-success">Rs. @item.TotalAmount</span></td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm text-white shadow-sm mr-1">
+                                        <i class="bi bi-pencil-square"></i> Edit
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm text-white shadow-sm mr-1">
+                                        <i class="bi bi-eye"></i> Details
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm shadow-sm">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <!-- ✅ TOTAL ROW -->
+                <tfoot class="table-light fw-bold text-center">
+                    <tr>
+                        <td colspan="2" class="text-end">Total sale Amount:</td>
+                        <td class="text-success">@totalAmount</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Smooth hover effect */
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa !important;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+    /* Vertical alignment */
+    .table th, .table td {
+        vertical-align: middle !important;
+    }
+
+    /* Button styling */
+    .btn {
+        border-radius: 0.4rem !important;
+        transition: transform 0.15s ease-in-out;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+    .btn-info {
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+    }
+
+        .btn-info:hover {
+            background-color: #138496;
+            border-color: #117a8b;
+        }
+</style>

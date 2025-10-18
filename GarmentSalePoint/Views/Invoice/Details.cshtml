@@ -1,0 +1,120 @@
+﻿@model GarmentSalePoint.Models.Invoice
+@{
+    Layout = null; // Printing-only page
+}
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Invoice - @Model.Id</title>
+    <style>
+        /* 80mm thermal receipt style */
+        body {
+            font-family: 'Courier New', monospace;
+            width: 80mm;
+            margin: 0 auto;
+            padding: 10px;
+            font-size: 12px;
+            color: #000;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .line {
+            border-top: 1px dashed #000;
+            margin: 6px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td, th {
+            padding: 4px 0;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .footer {
+            margin-top: 10px;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <br /><br /><br />
+    <!-- Header -->
+    <div class="center">
+        <h3>🛍️ My Sale Point</h3>
+        <div>Shop #12, Main Bazaar</div>
+        <div>Phone: 0300-1234567</div>
+        <div class="line"></div>
+    </div>
+
+    <!-- Invoice Info -->
+    <div>
+        <div>Invoice #: <span class="bold">@Model.Id</span></div>
+        <div>Date: @Model.Date.ToString("dd/MM/yyyy HH:mm")</div>
+    </div>
+
+    <!-- Items -->
+    <div class="line"></div>
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th class="right">Qty</th>
+                <th class="right">Price</th>
+                <th class="right">Sub</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var it in Model.Items)
+            {
+                <tr>
+                    <td>@it.ProductName</td>
+                    <td class="right">@it.Quantity</td>
+                    <td class="right">@it.Price.ToString("0.00")</td>
+                    <td class="right">@((it.Price * it.Quantity).ToString("0.00"))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div class="line"></div>
+    <table>
+        <tr>
+            <td class="bold">Total</td>
+            <td class="right bold">@Model.TotalAmount.ToString("0.00")</td>
+        </tr>
+    </table>
+
+    <!-- Footer -->
+    <div class="center footer">
+        <div class="line"></div>
+        <div>*** Thank you for shopping ***</div>
+        <div>Powered by Sale Point System</div>
+    </div>
+
+    <script>
+        // Auto print (enable if needed)
+        // window.print();
+    </script>
+</body>
+</html>

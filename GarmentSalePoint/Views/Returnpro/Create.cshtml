@@ -1,0 +1,86 @@
+﻿@model GarmentSalePoint.Models.ProductReturn
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <!-- 🔵 Blue Header -->
+                <div class="card-header bg-primary text-white text-center py-3 rounded-top-4" style="background: linear-gradient(90deg, #0d6efd, #20c997);">
+                    <h4 class="mb-0">
+                        <i class="bi bi-arrow-counterclockwise"></i> Create Product Return
+                    </h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-controller="Returnpro" asp-action="Create" method="post" class="needs-validation" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <!-- ✅ Invoice Item -->
+                        <div class="mb-3">
+                            <label asp-for="InvoiceItemId" class="form-label fw-semibold">Select Invoice Item</label>
+                            <select asp-for="InvoiceItemId" class="form-select shadow-sm bg-light" asp-items="ViewBag.InvoiceItems">
+                                <option value="">-- Select Invoice Item --</option>
+                            </select>
+                        </div>
+
+                        <!-- ✅ Grid Row for Return Quantity & Price -->
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="ReturnQuantity" class="form-label fw-semibold">Return Quantity</label>
+                                <input asp-for="ReturnQuantity" class="form-control shadow-sm" placeholder="Enter return quantity" />
+                                <span asp-validation-for="ReturnQuantity" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="ReturnPrice" class="form-label fw-semibold">Return Price</label>
+                                <input asp-for="ReturnPrice" class="form-control shadow-sm" placeholder="Enter return price" />
+                                <span asp-validation-for="ReturnPrice" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- ✅ Grid Row for Return Date & Reason -->
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label asp-for="ReturnDate" class="form-label fw-semibold">Return Date</label>
+                                <input asp-for="ReturnDate" type="date" class="form-control shadow-sm bg-light" />
+                                <span asp-validation-for="ReturnDate" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Reason" class="form-label fw-semibold">Reason for Return</label>
+                                <textarea asp-for="Reason"
+                                          class="form-control shadow-sm"
+                                          rows="2"
+                                          placeholder="Enter reason..."></textarea>
+                                <span asp-validation-for="Reason" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- ✅ Buttons -->
+                        <div class="d-flex justify-content-center mt-4">
+                            <a asp-action="GetReturnprodact" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Back to List
+                            </a>
+                            <button type="submit" class="btn btn-primary px-4 ms-3">
+                                <i class="bi bi-save"></i> Save Return
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

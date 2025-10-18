@@ -1,0 +1,128 @@
+﻿@model GarmentSalePoint.Models.Product
+
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">
+            <i class="bi bi-box-seam-fill me-2"></i> Add New Product
+        </h1>
+        <p class="text-muted mb-0">Provide product details below to add it to your inventory.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center rounded-top-4"
+                     style="background: linear-gradient(90deg, #0d6efd, #20c997);">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="bi bi-plus-circle-fill me-2"></i> Create Product
+                    </h3>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Create" class="needs-validation" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <!-- Row 1 -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Name" class="form-label">Product Name</label>
+                                <input asp-for="Name" class="form-control form-control-lg" placeholder="Enter product name" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Size" class="form-label">Size</label>
+                                <input asp-for="Size" class="form-control form-control-lg" placeholder="Enter product size" />
+                                <span asp-validation-for="Size" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Row 2 -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Color" class="form-label">Color</label>
+                                <input asp-for="Color" class="form-control form-control-lg" placeholder="Enter product color" />
+                                <span asp-validation-for="Color" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Price" class="form-label">Price</label>
+                                <input asp-for="Price" class="form-control form-control-lg" placeholder="Enter product price" />
+                                <span asp-validation-for="Price" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Row 3 -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="StockQty" class="form-label">Stock Quantity</label>
+                                <input asp-for="StockQty" class="form-control form-control-lg" placeholder="Enter available stock quantity" />
+                                <span asp-validation-for="StockQty" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Type" class="form-label">Product Type</label>
+                                <input asp-for="Type" class="form-control form-control-lg" placeholder="Enter product type" />
+                                <span asp-validation-for="Type" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg px-5  shadow hover-animate">
+                                <i class="bi bi-check2-circle me-2"></i> Save Product
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-light text-center rounded-bottom-4">
+                    <a asp-action="Index" class="fw-bold text-decoration-none text-primary">
+                        <i class="bi bi-arrow-left-circle me-1"></i> Back to Product List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script>
+        document.querySelectorAll('.hover-animate').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.style.transform = "translateY(-3px)";
+                btn.style.boxShadow = "0 8px 18px rgba(13,110,253,0.3)";
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = "translateY(0)";
+                btn.style.boxShadow = "0 4px 6px rgba(0,0,0,0.1)";
+            });
+        });
+    </script>
+}
+
+<style>
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+
+    label {
+        font-weight: 600;
+    }
+
+    .card {
+        transition: transform 0.2s ease-in-out;
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+    .form-control::placeholder {
+        color: #aaa;
+        font-size: 0.95rem;
+    }
+</style>

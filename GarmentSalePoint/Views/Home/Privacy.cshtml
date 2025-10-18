@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<!-- 🌿 Modern Privacy Policy Page -->
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+        <!-- Gradient Header -->
+        <div class="card-header text-white text-center py-4"
+             style="background: linear-gradient(90deg, #0d6efd, #20c997);">
+            <h2 class="fw-bold mb-0">
+                <i class="bi bi-shield-lock-fill me-2"></i> @ViewData["Title"]
+            </h2>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body p-5 bg-light">
+            <h4 class="fw-semibold text-primary mb-3">
+                <i class="bi bi-info-circle"></i> Introduction
+            </h4>
+            <p class="text-muted">
+                We value your privacy. This policy explains how we handle your personal data,
+                including what information we collect, how we use it, and the measures we take
+                to keep it safe.
+            </p>
+
+            <hr class="my-4">
+
+            <h4 class="fw-semibold text-success mb-3">
+                <i class="bi bi-database-lock"></i> Data Collection
+            </h4>
+            <p class="text-muted">
+                We may collect personal information such as your name, email address,
+                and usage data when you interact with our site. This information helps us
+                improve your experience and provide better services.
+            </p>
+
+            <h4 class="fw-semibold text-success mt-4 mb-3">
+                <i class="bi bi-lock"></i> Data Protection
+            </h4>
+            <p class="text-muted">
+                We implement strict security measures to protect your data from unauthorized
+                access, alteration, disclosure, or destruction.
+            </p>
+
+            <h4 class="fw-semibold text-success mt-4 mb-3">
+                <i class="bi bi-person-lines-fill"></i> User Rights
+            </h4>
+            <p class="text-muted">
+                You can request to review, update, or delete your personal data anytime.
+                Please contact our support team for any privacy-related queries.
+            </p>
+
+            <hr class="my-4">
+
+            <div class="text-center mt-4">
+                <a asp-controller="Home" asp-action="Index"
+                   class="btn btn-primary px-4 py-2 rounded-pill shadow-sm">
+                    <i class="bi bi-house-door"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Optional Custom CSS -->
+<style>
+    body {
+        background-color: #f5f7fa;
+        font-family: "Segoe UI", Roboto, sans-serif;
+    }
+
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+</style>

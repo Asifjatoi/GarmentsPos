@@ -1,0 +1,107 @@
+﻿@model List<GarmentSalePoint.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Cart";
+}
+
+<div class="container py-5">
+
+    <!-- Page Title -->
+    <div class="text-center mb-5 animate__animated animate__fadeInDown">
+        <h1 class="fw-bold text-primary">
+            <i class="bi bi-cart4 me-2"></i> Your Shopping Cart
+        </h1>
+        <p class="text-muted">Review your selected products before checkout</p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center shadow-sm">
+            <i class="bi bi-info-circle-fill me-2"></i> Your cart is empty.
+            <a asp-controller="Products" asp-action="Index" class="fw-bold text-decoration-none">Continue Shopping</a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-lg border-0 rounded-4 animate__animated animate__fadeIn">
+            <div class="card-body p-4">
+
+                <!-- Cart Table -->
+                <div class="table-responsive">
+                    <table class="table align-middle table-hover">
+                        <thead class="table-light ms-5">
+                            <tr>
+                                <th>Product</th>
+                                <th class="text-end">Price</th>
+                                <th class="text-center">Quantity</th>
+                                <th class="text-end">Subtotal</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var it in Model)
+                            {
+                                <tr>
+                                    <td class="ms-4">@it.ProductName</td>
+                                    <td class="text-end">@it.Price.ToString("C")</td>
+                                    <td class="text-center">@it.Quantity</td>
+                                    <td class="text-end fw-bold">@it.SubTotal.ToString("C")</td>
+                                    <td class="text-center">
+                                        <a asp-action="Remove" asp-route-productId="@it.ProductId"
+                                           class="btn btn-outline-danger btn-sm px-3">
+                                            <i class="bi bi-trash me-1"></i> Remove
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="d-flex justify-content-between align-items-center mt-4 border-top pt-3">
+                    <h4 class="mb-0">
+                        <span class="text-muted">Total:</span>
+                        <span class="fw-bold text-success">
+                            @Model.Sum(m => m.SubTotal).ToString("C")
+                        </span>
+                    </h4>
+                    <div>
+                        <form asp-controller="Invoice" asp-action="Checkout" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-success btn-lg shadow-sm hover-animate">
+                                <i class="bi bi-credit-card-fill me-2"></i> Checkout
+                            </button>
+                        </form>
+                        <a asp-action="Clear" class="btn btn-outline-secondary btn-lg  ms-2">
+                            <i class="bi bi-x-circle me-1"></i> Clear Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continue Shopping -->
+        <div class="text-center mt-4">
+            <a asp-controller="Products" asp-action="Index" class="btn btn-link fw-bold">
+                <i class="bi bi-arrow-left-circle me-1"></i> Continue Shopping
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"></script>
+    <script>
+        // Hover button animation
+        document.querySelectorAll('.hover-animate').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.style.transform = "translateY(-3px)";
+                btn.style.boxShadow = "0 8px 18px rgba(25,135,84,0.4)";
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = "translateY(0)";
+                btn.style.boxShadow = "0 4px 6px rgba(0,0,0,0.1)";
+            });
+        });
+    </script>
+}

@@ -1,0 +1,177 @@
+﻿@model IEnumerable<GarmentSalePoint.Models.ProductReturn>
+
+@{
+    ViewData["Title"] = "Product Returns";
+    var AmmountReturn = Model.Sum(item =>item.SubTotal);
+}
+
+<style>
+    body {
+        background-color: #f5f7fa; /* Soft light background */
+        font-family: "Segoe UI", Roboto, sans-serif;
+    }
+
+    .card {
+        border-radius: 16px;
+        overflow: hidden;
+        border: none;
+        width: 100%;
+    }
+
+    /* 🔵 Blue Header */
+    .card-header {
+        background: linear-gradient(90deg, #0d6efd, #0a58ca);
+        color: #fff;
+        font-weight: 600;
+        font-size: 1.25rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 1rem 1.5rem;
+    }
+
+    .card-header h4 {
+        margin: 0;
+        letter-spacing: 0.5px;
+    }
+
+    /* ⚫ Black Table Heading */
+    table thead th {
+        background-color: #212529 !important;
+        color: #ffffff !important;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 12px 10px;
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    /* 📊 Table Body */
+    table td {
+        vertical-align: middle;
+        font-size: 0.95rem;
+        padding: 10px;
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    /* 🧭 Hover Row */
+    .table-hover tbody tr:hover {
+        background-color: #e9f2ff;
+        transition: 0.2s;
+    }
+
+    /* 🎨 Buttons */
+    .btn-group .btn {
+        transition: 0.3s ease;
+        border-radius: 50px !important;
+        font-weight: 500;
+    }
+
+    .btn-group .btn:hover {
+        transform: translateY(-2px);
+    }
+
+    /* 💡 Add Button */
+    .btn-add {
+        font-weight: 600;
+        border-radius: 50px;
+        padding: 6px 16px;
+        transition: 0.3s ease;
+    }
+
+    .btn-add:hover {
+        transform: translateY(-2px);
+    }
+        .btn-add {
+            margin-top: 10px;
+        }
+
+        table {
+            font-size: 0.85rem;
+        }
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <!-- ✅ Use Full 12-Grid Width -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-lg">
+                <!-- 🔵 Blue Header -->
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4>
+                        <i class="bi bi-arrow-counterclockwise"></i> Product Returns
+                    </h4>
+                    <a asp-action="Create" class="btn btn-light text-primary fw-semibold shadow-sm btn-add">
+                        <i class="bi bi-plus-circle"></i> Add New Return
+                    </a>
+                </div>
+
+                <!-- 🧾 Table Section -->
+                <div class="card-body p-4">
+                    @if (Model != null && Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice Item ID</th>
+                                        <th>Qty</th>
+                                        <th>Return Price</th>
+                                        <th>Sub Total</th>
+                                        <th>Return Date</th>
+                                        <th>Reason</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@item.InvoiceItemId</td>
+                                            <td>@item.ReturnQuantity</td>
+                                            <td>@item.ReturnPrice.ToString("C")</td>
+                                            <td>@(item.ReturnQuantity * item.ReturnPrice)</td>
+                                            <td>@item.ReturnDate.ToString("yyyy-MM-dd")</td>
+                                            <td>@item.Reason</td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <a asp-action="Edit" asp-route-id="@item.Id"
+                                                       class="btn btn-sm btn-outline-primary px-3">
+                                                        <i class="bi bi-pencil-square"></i> Edit
+                                                    </a>
+                                                    <a asp-action="Details" asp-route-id="@item.Id"
+                                                       class="btn btn-sm btn-outline-info px-3">
+                                                        <i class="bi bi-info-circle"></i> Details
+                                                    </a>
+                                                    <a asp-controller="Returnpro" asp-action="Delete" asp-route-id="@item.Id"
+                                                       class="btn btn-sm btn-outline-danger px-3">
+                                                        <i class="bi bi-trash"></i> Delete
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <!-- ✅ TOTAL ROW -->
+                                <tfoot class="table-light fw-bold text-center">
+                                    <tr>
+                                        <td colspan="3" class="text-end">Return total Amount:</td>
+                                        <td class="text-success">@AmmountReturn</td>
+                                        <td></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning text-center mt-3 mb-0">
+                            <i class="bi bi-exclamation-triangle"></i> No return records found.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
